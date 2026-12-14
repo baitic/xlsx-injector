@@ -1,19 +1,25 @@
-var XlsxTemplate, data, fs, template;
+'use strict';
 
-XlsxTemplate = require('./index.js');
+const XlsxTemplate = require('./index.js');
+const fs = require('fs-extra');
 
-fs = require('fs-extra');
+async function run() {
+  const data = fs.readJsonSync('./test/array.json');
+  const template = new XlsxTemplate();
 
-data = fs.readJsonSync('./test/array.json');
+  await template.loadFile('./test/template.xlsx');
 
-template = new XlsxTemplate;
+  for (const sheet of template.sheets) {
+    await template.substitute(sheet.id, {
+      rows: data
+    });
+  }
 
-template.loadFile('./test/template.xlsx');
+  await template.writeFile('./test/output.xlsx');
+  console.log('OK: ./test/output.xlsx generado correctamente');
+}
 
-template.sheets.forEach(function(sheet) {
-  return template.substitute(sheet.id, {
-    rows: data
-  });
+run().catch(function(err) {
+  console.error('Error ejecutando test:', err);
+  process.exit(1);
 });
-
-template.writeFile('./test/output.xlsx');

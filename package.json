@@ -1,6 +1,6 @@
 {
   "name": "xlsx-injector",
-  "version": "0.0.3",
+  "version": "0.1.0",
   "description": "Allows injection of values into an XLSX template with styling using angular-styled tags {{}}",
   "main": "index.js",
   "scripts": {
@@ -16,16 +16,9 @@
     "url": "https://github.com/assignittous/xlsx-injector/issues"
   },
   "homepage": "https://github.com/assignittous/xlsx-injector",
-  "devDependencies": {
-    "coffee-script": "^1.9.3",
-    "gulp": "^3.9.1",
-    "gulp-coffee": "^3.0.2",
-    "gulp-plumber": "^1.2.0",
-    "gulp-task-master": "^1.1.1"
-  },
   "dependencies": {
     "elementtree": "^0.1.6",
     "fs-extra": "^7.0.0",
-    "jszip": "^2.6.1"
+    "jszip": "3.8.0"
   }
 }
